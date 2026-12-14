@@ -1,0 +1,18 @@
+{
+  "name": "Sikkim Trip Hisab",
+  "short_name": "Trip Hisab",
+  "description": "Sikkim trip expense tracker and roadmap",
+  "start_url": "./darjeeling-trip.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f4",
+  "theme_color": "#1d7a52",
+  "icons": [
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
