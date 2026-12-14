@@ -59,9 +59,9 @@ Clearing browser site data or uninstalling browser data removes the local record
 
 Add a member's mobile number in the **Log** tab. After a transaction, use that member's WhatsApp button to open a prefilled WhatsApp update. WhatsApp requires the final Send tap manually.
 
-## Security Note
+## Privacy Note
 
-The current login is a frontend app gate. It prevents casual access, but credentials stored inside a static website can be inspected. For real security and shared cloud data, use Firebase or Supabase Authentication with server-side database rules.
+The app is public and does not contain embedded login credentials. Trip member phones and emails are stored in the browser and should not be entered if they need to remain private.
 
 ## Project Files
 

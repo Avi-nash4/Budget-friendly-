@@ -1,15 +1,5 @@
 
 const CATS=["Khana","Pani","Stay (Room)","Travel/Gaadi","Shopping","Entry/Ticket","Other"];
-const LOGIN_ID="avinashkumachouhan44@gmail.com";
-const LOGIN_PASSWORD="Avinash@774411";
-const isAuthenticated=()=>sessionStorage.getItem("dj_session")===LOGIN_PASSWORD;
-function processLogin(){
- const id=document.getElementById("loginId").value.trim();
- const password=document.getElementById("loginPassword").value;
- const error=document.getElementById("loginError");
- if(id!==LOGIN_ID||password!==LOGIN_PASSWORD){error.textContent="Wrong ID or password";return false}
- sessionStorage.setItem("dj_session",LOGIN_PASSWORD);error.textContent="";render();return true;
-}
 let S={m:[],d:[],e:[],l:[],days:7,notify:true},tab="sum",ed=null,cf=null,DB=null,ST="Connect ho raha hai...";
 try{S.notify=localStorage.getItem("dj_notify")!=="0"}catch(x){}
 const save=()=>{try{localStorage.setItem("dj_notify",S.notify?"1":"0")}catch(x){}};
@@ -141,24 +131,8 @@ function mapView(){
  <div class="card"><h2>🛍️ Marketing / Shopping / Khana</h2>${L(MK)}</div>
  <div class="card"><h2>🧭 Roadmap (7 din)</h2>${RD.map(x=>`<div class="row"><span><b>${x[0]}</b><div class="mu">${x[1]}</div></span></div>`).join("")}<div class="mu">Mausam aur permit ke hisab se din aage-peeche ho sakte hain.</div></div>`}
 function render(){
- const loginView=document.getElementById("loginView"),appView=document.getElementById("appView");
- if(!isAuthenticated()){
-  loginView.classList.remove("hide");appView.classList.add("hide");return;
- }
- loginView.classList.add("hide");appView.classList.remove("hide");
  tabs();document.getElementById("v").innerHTML={sum:sumView,m:memberView,d:depView,e:expView,map:mapView}[tab]()
 }
-
-function initAuth(){
- const form=document.getElementById("loginForm");
- form.addEventListener("submit",event=>{event.preventDefault();processLogin()});
- document.getElementById("loginButton").addEventListener("click",event=>{event.preventDefault();processLogin()});
- document.getElementById("logoutButton").addEventListener("click",()=>{
-  sessionStorage.removeItem("dj_session");render();
- });
-}
-
-initAuth();
 render();
 (async()=>{try{DB=await claude.use("db")}catch(x){}
  if(!DB){ST="🟢 Permanent save: data is safe in this device.";render();return}
